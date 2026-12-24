@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Md Nushad Jaman Raj</title>
+  <meta name="author" content="Md Nushad Jaman Raj">
+  <meta name="description" content="Md Nushad Jaman Raj, computer science researcher at RUET, Bangladesh, working on retrieval-augmented and tool-using language models for medicine and documents.">
+  <link rel="icon" href="images/profile.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+
+  <main>
+
+    <!-- ===== Bio ===== -->
+    <header class="bio">
+      <div class="bio-text">
+        <h1>Md Nushad Jaman Raj</h1>
+        <!-- Add your CV here once it is in this folder: <a href="data/cv.pdf">CV</a> / -->
+        <p class="links">
+          <a href="mailto:raj23nov2021@gmail.com">Email</a> /
+          <a href="https://ieeexplore.ieee.org/author/332108008753516">IEEE Xplore</a> /
+          <a href="https://linkedin.com/in/nushad-raj">LinkedIn</a> /
+          <a href="https://github.com/noushadjaman">Github</a>
+        </p>
+
+        <p>I study Computer Science &amp; Engineering at <a href="https://www.cse.ruet.ac.bd/">Rajshahi University of Engineering &amp; Technology (RUET)</a>, Bangladesh. My research asks how language models can be made dependable enough for everyday use: what a model should answer itself, and what it should hand over to a verified database or an ordinary program.</p>
+
+        <p>In 2026 I published two single-author papers at the IEEE International Conference on Computing, Applications and Systems (COMPAS). <a href="#bdmedrec">BDMedRec</a> is a medical language model grounded in medicines that are actually sold in Bangladesh. <a href="#tokenleanpdf">TokenLeanPDF</a> edits PDFs from natural-language commands while keeping document text out of the model's context.</p>
+
+        <p>Alongside research, I lead <a href="https://ruhsoft.me/">RuhSoft Limited</a> as Managing Director, where my team builds web and mobile software for schools, clinics and shops.</p>
+
+        <p>I am applying for PhD positions. If your group works on related problems, please <a href="mailto:raj23nov2021@gmail.com">write to me</a>.</p>
+      </div>
+      <div class="bio-photo">
+        <a href="images/profile.jpg"><img src="images/profile.jpg" width="640" height="640" alt="Portrait of Md Nushad Jaman Raj"></a>
+      </div>
+    </header>
+
+    <!-- ===== Research ===== -->
+    <section id="research">
+      <h2>Research Highlights</h2>
+      <p>A language model can reason well about a question and still invent the facts in its answer. It can also spend thousands of tokens on a job that a few lines of code would finish. Both of my papers study the same remedy: <strong>divide the work</strong>, so that the model handles language and judgement while retrieval and deterministic tools handle facts and actions.</p>
+      <p><strong>Grounded medical language models.</strong> How can a small model, fine-tuned on a single free GPU, support medicine information in a country its training data barely covers, and which parts of the answer should it never generate?</p>
+      <p><strong>Tool use and token efficiency.</strong> When does a request really need a language model to read the document, and how reliably can a router make that decision?</p>
+      <p><strong>Low-resource settings.</strong> I am interested in methods and datasets that work with local languages, local data and modest hardware, and in stating clearly where such systems are not yet safe to deploy.</p>
+    </section>
+
+    <!-- ===== Publications ===== -->
+    <section id="publications">
+      <h2>Publications</h2>
+
+      <article class="entry" id="bdmedrec">
+        <div class="figure"><img src="images/bdmedrec.svg" width="160" height="292" alt="BDMedRec pipeline: symptoms go to a fine-tuned MedGemma-4B, which outputs a condition and generic medicine; FAISS retrieval over 21,712 medicines then supplies brand, maker and price."></div>
+        <div class="text">
+          <h3>BDMedRec: A Locally-Grounded, Retrieval-Augmented Medical Language Model for Bangladesh-Specific Medicine Recommendation</h3>
+          <strong>Md Nushad Jaman Raj</strong><br>
+          <em>Published at IEEE COMPAS, Dhaka</em>, 2026<br>
+          <a href="https://ieeexplore.ieee.org/document/11834104">paper</a> /
+          <a href="https://doi.org/10.1109/COMPAS72317.2026.11834104">doi</a>
+          <p class="result">Grounded in a database of 21,712 Bangladeshi medicines.</p>
+          <p>Ask a general-purpose model for medicine advice in Bangladesh and it tends to name foreign brands that no local pharmacy stocks. I fine-tuned MedGemma-4B with QLoRA on one free-tier GPU and paired it with that database. The model learned to go from symptoms to a likely condition and a generic drug, but its brand names and prices changed when the same question was repeated.</p>
+          <p>That failure shaped the design: the model reasons only as far as the generic name, and a FAISS retrieval layer looks up brand, manufacturer and price. The tool is meant to assist pharmacists and other trained staff, not to replace a doctor, and the paper sets out the safety limits that remain.</p>
+          <details>
+            <summary>bibtex</summary>
+            <pre>@inproceedings{raj2026bdmedrec,
+  author    = {Raj, Md Nushad Jaman},
+  title     = {{BDMedRec}: A Locally-Grounded, Retrieval-Augmented Medical Language Model for {Bangladesh}-Specific Medicine Recommendation},
+  booktitle = {2026 IEEE 3rd International Conference on Computing, Applications and Systems (COMPAS)},
+  year      = {2026},
+  pages     = {1--5},
+  doi       = {10.1109/COMPAS72317.2026.11834104}
+}</pre>
+          </details>
+        </div>
+      </article>
+
+      <article class="entry" id="tokenleanpdf">
+        <div class="figure"><img src="images/tokenleanpdf.svg" width="160" height="244" alt="TokenLeanPDF: a router sends each user command either to local JavaScript tools, with no text sent to the model, or to retrieval-augmented generation for questions about the content."></div>
+        <div class="text">
+          <h3>TokenLeanPDF: Token-Efficient PDF Editing Through Tool-Augmented Language Models and Retrieval-Augmented Generation</h3>
+          <strong>Md Nushad Jaman Raj</strong><br>
+          <em>Published at IEEE COMPAS, Dhaka</em>, 2026<br>
+          <a href="https://ieeexplore.ieee.org/document/11834280">paper</a> /
+          <a href="https://doi.org/10.1109/COMPAS72317.2026.11834280">doi</a>
+          <p class="result">Right tool in 95 of 99 test runs.</p>
+          <p>Many AI document tools send a file's full text to a language model even when the user only wants a page rotated. TokenLeanPDF separates understanding the command from changing the file. Routine edits run as JavaScript in the browser, and retrieval-augmented generation starts only when the user asks about the content.</p>
+          <p>All 74 edits that did not depend on content were completed without sending a single retrieved chunk to the model. The remaining errors came mainly from page ranges, partial conversions and form filling. Measuring exact token and cost savings is left to follow-up work.</p>
+          <details>
+            <summary>bibtex</summary>
+            <pre>@inproceedings{raj2026tokenleanpdf,
+  author    = {Raj, Md Nushad Jaman},
+  title     = {{TokenLeanPDF}: Token-Efficient {PDF} Editing Through Tool-Augmented Language Models and Retrieval-Augmented Generation},
+  booktitle = {2026 IEEE 3rd International Conference on Computing, Applications and Systems (COMPAS)},
+  year      = {2026},
+  pages     = {1--5},
+  doi       = {10.1109/COMPAS72317.2026.11834280}
+}</pre>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== Research projects ===== -->
+    <section id="projects">
+      <h2>Research Projects</h2>
+
+      <article class="entry">
+        <div class="figure"><img class="phone" src="images/sentinel.jpg" alt="Sundarban Sentinel app showing vegetation index and surface temperature for a flagged zone"></div>
+        <div class="text">
+          <h3>Sundarban Sentinel: Satellite and On-Device Monitoring of a Mangrove Forest</h3>
+          <a href="https://github.com/noushadjaman/sundarban_sentinel_astroforge">code</a>
+          <p>A monitoring system for the Sundarbans. A Python pipeline compares NASA MODIS vegetation data against a historical baseline and flags zones where the index has dropped. Rangers see those zones on a map in a Flutter app, which also runs a TensorFlow Lite detector on the phone and stores reports offline until a connection returns.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="figure"><img src="images/guardian.jpg" alt="In-game view of a tiger among mangrove roots in Sundarban Guardian"></div>
+        <div class="text">
+          <h3>Sundarban Guardian: An Ecosystem Simulation Built on NASA Earth Observation Data</h3>
+          <strong>Md Nushad Jaman Raj</strong> (team leader), Mahir Hami Abrar, Raf Rafin Mahmud, Tanjid Hossen Rifat<br>
+          <em>NASA Space Apps Challenge</em>, 2026<br>
+          <a href="https://github.com/noushadjaman/sundarban_gurdian">code</a>
+          <p>A Unity simulation in which players survive as a tiger, deer, river dolphin or hilsa. Vegetation index and surface temperature from MODIS set the conditions in each habitat, so losing forest cover changes how the animal can live there.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== News ===== -->
+    <section id="news">
+      <h2>News</h2>
+      <table class="timeline"><tbody>
+        <tr><th scope="row">December 2026</th><td><a href="https://ieeexplore.ieee.org/document/11834104">BDMedRec</a> and <a href="https://ieeexplore.ieee.org/document/11834280">TokenLeanPDF</a> are now available in the IEEE Xplore digital library.</td></tr>
+        <tr><th scope="row">October 2026</th><td>Two papers at <a href="https://ieeexplore.ieee.org/xpl/conhome/11833963/proceeding">IEEE COMPAS 2026</a> in Dhaka, Bangladesh.</td></tr>
+        <tr><th scope="row">2026</th><td>Led Team Phantom Orion in the NASA Space Apps Challenge with <a href="https://github.com/noushadjaman/sundarban_gurdian">Sundarban Guardian</a>.</td></tr>
+      </tbody></table>
+    </section>
+
+    <!-- ===== Development ===== -->
+    <section id="development" class="compact">
+      <h2>Development Experience</h2>
+      <p>Managing Director at <a href="https://ruhsoft.me/">RuhSoft Limited</a>, a software company in Bangladesh. Selected work:</p>
+
+      <article class="entry">
+        <div class="figure"><img src="images/barnali.jpg" alt="Barnali Learning Academy home page"></div>
+        <div class="text">
+          <h3>Barnali Learning Academy</h3>
+          <a href="https://barnali.com.bd/">website</a> /
+          <a href="https://play.google.com/store/apps/details?id=com.barnali.academy">Google Play</a>
+          <p>A Bangla learning platform on the web and Android, with live classes, e-books, model tests and printed books delivered to the door. It connects to bKash for payment and Steadfast for courier delivery. Next.js, Node.js, Cloudflare.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="figure"><img src="images/bidyanjaly.jpg" alt="Bidyanjaly home page"></div>
+        <div class="text">
+          <h3>Bidyanjaly Digital Educational Institute</h3>
+          <a href="https://bidyanjaly.com/">website</a>
+          <p>A platform for a coaching centre in Satkhira that teaches both online and on campus. It covers course enrolment, recorded classes, timed online exams with merit lists, notices and a bookshop, in Bangla and English.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="figure"></div>
+        <div class="text">
+          <h3>Hospital Management System, Prime General Hospital, Rajshahi</h3>
+          <p>A management system built for the hospital with Flutter, React and Node.js. No public preview is available.</p>
+        </div>
+      </article>
+
+      <table class="timeline"><tbody>
+        <tr><th scope="row">Web</th><td><a href="https://pdfimageeditor.com/">PDF Image Editor</a> (30+ tools that run in the browser), <a href="https://rupa-dental.pages.dev/">Rupa Dental Clinic</a>, <a href="https://professorspetclinic.vercel.app/">Professor's Vet &amp; Pet Care</a>, <a href="https://della-deploy.vercel.app/">Della</a>, <a href="https://afzone.pages.dev/">AF Zone</a>, <a href="https://bagherhat-matrimony.vercel.app/">Bagherhat Matrimony</a></td></tr>
+        <tr><th scope="row">Mobile</th><td>Meetlio (video meetings with classrooms, WebRTC), <a href="https://github.com/noushadjaman/drconnect">Dr. Connect</a> (doctor appointments and prescriptions), Food Hunter (food delivery), Wallet Manager (expense tracking), FF Club BD (esports tournaments), Vromon (group travel costs)</td></tr>
+        <tr><th scope="row">Systems</th><td><a href="https://github.com/noushadjaman/linux_orion">RUET ORION</a>, an Ubuntu-based live ISO preconfigured for engineering labs, with a supervised offline mode</td></tr>
+      </tbody></table>
+    </section>
+
+    <!-- ===== Education and skills ===== -->
+    <section id="education">
+      <h2>Education</h2>
+      <table class="timeline"><tbody>
+        <tr><th scope="row">RUET</th><td>Computer Science &amp; Engineering, <a href="https://www.cse.ruet.ac.bd/">Rajshahi University of Engineering &amp; Technology</a>, Rajshahi, Bangladesh</td></tr>
+      </tbody></table>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <table class="timeline"><tbody>
+        <tr><th scope="row">Language models</th><td>QLoRA fine-tuning, retrieval-augmented generation, FAISS, tool routing</td></tr>
+        <tr><th scope="row">Programming</th><td>Python, C++, Dart, JavaScript</td></tr>
+        <tr><th scope="row">Development</th><td>Flutter, React, Next.js, Node.js, PostgreSQL, Firebase, Supabase, REST APIs, Git</td></tr>
+      </tbody></table>
+    </section>
+
+  </main>
+
+</body>
+</html>
