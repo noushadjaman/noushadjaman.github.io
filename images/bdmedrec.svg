@@ -1,18 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 292" font-family="Segoe UI, Arial, Helvetica, sans-serif" text-anchor="middle">
-  <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5b6b7a"/></marker></defs>
-  <g stroke="#5b6b7a" stroke-width="1.3" fill="none" marker-end="url(#a)">
-    <path d="M80 36V54"/><path d="M80 108V126"/><path d="M80 162V180"/><path d="M80 234V252"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 312" font-family="Segoe UI, Arial, Helvetica, sans-serif" text-anchor="middle">
+  <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#4a4d52"/></marker></defs>
+  <g stroke="#4a4d52" stroke-width="1.3" fill="none" marker-end="url(#a)">
+    <path d="M80 36V54"/><path d="M80 108V126"/><path d="M80 162V184" stroke-dasharray="4 3"/><path d="M80 254V272" stroke-dasharray="4 3"/>
   </g>
-  <rect x="22" y="4" width="116" height="32" rx="16" fill="#f3f5f7" stroke="#9aa7b3"/>
-  <text x="80" y="24.5" font-size="12.5" fill="#222">Symptoms</text>
-  <rect x="8" y="56" width="144" height="52" rx="6" fill="#dcebfa" stroke="#1772d0"/>
-  <text x="80" y="78" font-size="13" font-weight="700" fill="#0f4f92">MedGemma-4B</text>
-  <text x="80" y="96" font-size="11.5" fill="#0f4f92">fine-tuned, QLoRA</text>
-  <rect x="8" y="128" width="144" height="34" rx="6" fill="#fff" stroke="#9aa7b3"/>
-  <text x="80" y="149.5" font-size="12" fill="#222">Condition + generic</text>
-  <rect x="8" y="182" width="144" height="52" rx="6" fill="#fdeedb" stroke="#f09228"/>
-  <text x="80" y="204" font-size="13" font-weight="700" fill="#8a4a05">FAISS retrieval</text>
-  <text x="80" y="222" font-size="11.5" fill="#8a4a05">21,712 medicines</text>
-  <rect x="8" y="254" width="144" height="34" rx="6" fill="#fff" stroke="#9aa7b3"/>
-  <text x="80" y="275.5" font-size="12" fill="#222">Brand, maker, price</text>
+  <rect x="22" y="4" width="116" height="32" rx="16" fill="#ffffff" stroke="#a3a6ab"/>
+  <text x="80" y="24.5" font-size="12.5" fill="#1f2125">Symptoms</text>
+  <rect x="8" y="56" width="144" height="52" rx="6" fill="#26282c" stroke="#26282c"/>
+  <text x="80" y="78" font-size="13" font-weight="700" fill="#ffffff">MedGemma-4B</text>
+  <text x="80" y="96" font-size="11.5" fill="#ffffff">fine-tuned, QLoRA</text>
+  <rect x="8" y="128" width="144" height="34" rx="6" fill="#fff" stroke="#a3a6ab"/>
+  <text x="80" y="149.5" font-size="12" fill="#1f2125">Condition + generic</text>
+  <text x="80" y="198" font-size="11" font-style="italic" fill="#55585d">proposed, not built yet</text>
+  <rect x="8" y="206" width="144" height="48" rx="6" fill="#ffffff" stroke="#6b6e73" stroke-dasharray="4 3"/>
+  <text x="80" y="226" font-size="13" font-weight="700" fill="#1f2125">Database lookup</text>
+  <text x="80" y="243" font-size="11.5" fill="#1f2125">21,712 medicines</text>
+  <rect x="8" y="274" width="144" height="34" rx="6" fill="#fff" stroke="#a3a6ab" stroke-dasharray="4 3"/>
+  <text x="80" y="295.5" font-size="12" fill="#1f2125">Brand, maker, price</text>
 </svg>
