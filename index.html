@@ -51,7 +51,7 @@
           <a href="https://huggingface.co/raj23nov2021/bdmedrec-medgemma-4b">model</a> /
           <a href="https://huggingface.co/datasets/raj23nov2021/bdmedrec-training">dataset</a>
           <p><strong>Problem.</strong> Asked about medicine in Bangladesh, general language models often name foreign brands that are not sold there.</p>
-          <p><strong>What I did.</strong> I fine-tuned MedGemma-4B with QLoRA on one free-tier GPU, using a <a href="https://www.kaggle.com/discussions/general/311821">public dataset</a> of 21,712 Bangladeshi medicines collected by A. S. Sakib.</p>
+          <p><strong>What I did.</strong> I fine-tuned MedGemma-4B with QLoRA on 634 training examples, using one free-tier GPU. The medicine records come from a <a href="https://www.kaggle.com/discussions/general/311821">public dataset</a> of 21,712 Bangladeshi medicines collected by A. S. Sakib.</p>
           <p><strong>Main result.</strong> Validation loss fell from 0.387 to 0.203. But when I asked the same question twice, <strong>0 of 3 brand names matched</strong>, and the prices changed too. So the paper proposes that the model stop at the generic name and a database look up the rest.</p>
           <p><strong>Limits.</strong> The repeat test is one example. The lookup step is not built yet, and no clinician has reviewed the outputs.</p>
           <details>
